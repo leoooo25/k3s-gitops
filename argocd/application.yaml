@@ -1,0 +1,21 @@
+# dit à argo cd de suivre le dossier chart/ de la branche main
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gitops-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/leoooo25/k3s-gitops.git
+    targetRevision: main
+    path: chart
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      # prune : supprime ce qui n'est plus dans git
+      # selfHeal : remet comme dans git si on change à la main
+      prune: true
+      selfHeal: true
