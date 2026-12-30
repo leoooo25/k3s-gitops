@@ -1,0 +1,41 @@
+# version 1 du projet, à la main avec kubectl (avant helm)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gitops-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: gitops-app
+  strategy:
+    rollingUpdate:
+      # jamais moins de 2 pods pendant une mise à jour
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: gitops-app
+    spec:
+      containers:
+        - name: app
+          image: gitops-app:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: APP_VERSION
+              value: "v1"
+          ports:
+            - containerPort: 5000
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 250m, memory: 128Mi}
+          readinessProbe:
+            httpGet: {path: /health, port: 5000}
+          livenessProbe:
+            httpGet: {path: /health, port: 5000}
+          lifecycle:
+            # 5 s de pause avant l'arrêt, le temps que traefik arrête d'envoyer du trafic
+            preStop:
+              sleep:
+                seconds: 5
