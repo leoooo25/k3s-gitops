@@ -4,8 +4,10 @@ on:
   push:
     branches: [main]
     # seulement quand l'appli change (sinon le commit de la CI relancerait la CI)
-    paths: ["app/**"]
+    paths: ["app/**", ".github/workflows/**"]
   pull_request:
+  # bouton « Run workflow » dans l'onglet Actions
+  workflow_dispatch:
 
 jobs:
   tests:
@@ -20,7 +22,7 @@ jobs:
 
   image:
     needs: tests
-    if: github.event_name == 'push'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: write   # pour pousser le nouveau values.yaml
