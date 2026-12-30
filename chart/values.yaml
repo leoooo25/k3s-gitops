@@ -2,5 +2,5 @@ replicas: 2
 image:
   repository: ghcr.io/leoooo25/gitops-app
   # changé tout seul par la CI à chaque push
-  tag: "v1"
+  tag: "dabc571"
 host: app.localhost
