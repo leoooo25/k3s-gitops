@@ -1,4 +1,6 @@
 FROM python:3.12-slim
+# relie l'image ghcr à ce dépôt (sinon ghcr refuse le push)
+LABEL org.opencontainers.image.source=https://github.com/leoooo25/k3s-gitops
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
